@@ -2,6 +2,7 @@ package de.ellpeck.prettypipes.misc;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonParseException;
 import de.ellpeck.prettypipes.PrettyPipes;
 import net.minecraft.client.Minecraft;
 
@@ -21,12 +22,10 @@ public class PlayerPrefs {
 
     public void save() {
         var file = PlayerPrefs.getFile();
-        if (file.exists())
-            file.delete();
         try (var writer = new FileWriter(file)) {
             PlayerPrefs.GSON.toJson(this, writer);
         } catch (IOException e) {
-            e.printStackTrace();
+            PrettyPipes.LOGGER.warn("Failed to save player prefs", e);
         }
     }
 
@@ -36,9 +35,10 @@ public class PlayerPrefs {
             if (file.exists()) {
                 try (var reader = new FileReader(file)) {
                     PlayerPrefs.instance = PlayerPrefs.GSON.fromJson(reader, PlayerPrefs.class);
-                    return PlayerPrefs.instance;
-                } catch (IOException e) {
-                    e.printStackTrace();
+                    if (PlayerPrefs.instance != null)
+                        return PlayerPrefs.instance;
+                } catch (IOException | JsonParseException e) {
+                    PrettyPipes.LOGGER.warn("Failed to load player prefs", e);
                 }
             }
             PlayerPrefs.instance = new PlayerPrefs();

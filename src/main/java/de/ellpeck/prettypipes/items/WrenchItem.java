@@ -4,7 +4,6 @@ import de.ellpeck.prettypipes.Utility;
 import de.ellpeck.prettypipes.pipe.ConnectionType;
 import de.ellpeck.prettypipes.pipe.PipeBlock;
 import de.ellpeck.prettypipes.pipe.PipeBlockEntity;
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
@@ -16,8 +15,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 
@@ -45,7 +42,7 @@ public class WrenchItem extends Item {
             if (!world.isClientSide) {
                 if (tile.cover != null) {
                     // remove the cover
-                    tile.removeCover();
+                    tile.removeCover(context.getItemInHand());
                     Utility.sendBlockEntityToClients(tile);
                 } else {
                     // remove the pipe
@@ -118,11 +115,6 @@ public class WrenchItem extends Item {
     @Override
     public int getEnchantmentValue(ItemStack stack) {
         return 1;
-    }
-
-    @Override
-    public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
-        return enchantment == Enchantments.SILK_TOUCH;
     }
 
 }

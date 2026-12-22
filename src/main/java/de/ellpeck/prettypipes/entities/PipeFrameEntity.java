@@ -72,7 +72,10 @@ public class PipeFrameEntity extends ItemFrame implements IEntityWithComplexSpaw
 
     @Override
     public boolean survives() {
-        return super.survives() && PipeFrameEntity.canPlace(this.level(), this.pos, this.direction);
+        // A pipe, unlike a vanilla frame support, need not have a solid face.
+        return PipeFrameEntity.canPlace(this.level(), this.pos, this.direction)
+            && (super.survives() || this.level().noCollision(this)
+                && this.level().getEntities(this, this.getBoundingBox(), HANGING_ENTITY).isEmpty());
     }
 
     private static BlockPos getAttachedPipe(Level world, BlockPos pos, Direction direction) {

@@ -17,6 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.gameevent.GameEvent;
 
 import java.util.List;
 
@@ -47,6 +48,7 @@ public class PipeFrameItem extends Item {
             if (hangingentity.survives()) {
                 if (!world.isClientSide) {
                     hangingentity.playPlacementSound();
+                    world.gameEvent(playerentity, GameEvent.ENTITY_PLACE, hangingentity.position());
                     world.addFreshEntity(hangingentity);
                 }
 
@@ -59,7 +61,7 @@ public class PipeFrameItem extends Item {
     }
 
     protected boolean canPlace(Player playerIn, Direction directionIn, ItemStack itemStackIn, BlockPos posIn) {
-        return !directionIn.getAxis().isVertical() && playerIn.mayUseItemAt(posIn, directionIn, itemStackIn) && PipeFrameEntity.canPlace(playerIn.level(), posIn, directionIn);
+        return !playerIn.level().isOutsideBuildHeight(posIn) && playerIn.mayUseItemAt(posIn, directionIn, itemStackIn) && PipeFrameEntity.canPlace(playerIn.level(), posIn, directionIn);
     }
 
     @Override

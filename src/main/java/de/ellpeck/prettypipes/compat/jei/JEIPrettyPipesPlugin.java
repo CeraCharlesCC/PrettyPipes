@@ -83,7 +83,8 @@ public class JEIPrettyPipesPlugin implements IModPlugin {
         if (!(screen instanceof ItemTerminalGui))
             return;
         var sync = PlayerPrefs.get().syncJei;
-        this.jeiSyncButton.setMessage(Component.literal((sync ? ChatFormatting.GREEN : ChatFormatting.RED) + "J"));
+        var label = Component.literal("J").withStyle(sync ? ChatFormatting.DARK_GREEN : ChatFormatting.DARK_RED);
+        this.jeiSyncButton.setMessage(sync ? label : label.withStyle(ChatFormatting.STRIKETHROUGH));
     }
 
     @SubscribeEvent

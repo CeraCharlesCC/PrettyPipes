@@ -7,6 +7,7 @@ import de.ellpeck.prettypipes.packets.PacketButton;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
@@ -22,7 +23,7 @@ public abstract class AbstractPipeGui<T extends AbstractPipeContainer<?>> extend
 
     protected static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(PrettyPipes.ID, "textures/gui/pipe.png");
     private final List<Tab> tabs = new ArrayList<>();
-    private final ItemStack[] lastItems = new ItemStack[this.menu.tile.modules.getSlots()];
+    private final List<ItemStack> lastItems = NonNullList.withSize(this.menu.tile.modules.getSlots(), ItemStack.EMPTY);
 
     public AbstractPipeGui(T screenContainer, Inventory inv, Component titleIn) {
         super(screenContainer, inv, titleIn);
@@ -43,8 +44,8 @@ public abstract class AbstractPipeGui<T extends AbstractPipeContainer<?>> extend
         var changed = false;
         for (var i = 0; i < this.menu.tile.modules.getSlots(); i++) {
             var stack = this.menu.tile.modules.getStackInSlot(i);
-            if (stack != this.lastItems[i]) {
-                this.lastItems[i] = stack;
+            if (!ItemStack.isSameItemSameComponents(this.lastItems.get(i), stack)) {
+                this.lastItems.set(i, stack.copy());
                 changed = true;
             }
         }
